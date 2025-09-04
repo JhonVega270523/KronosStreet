@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kronos Street - Relojes de Mano</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="top-header">
+                <div class="logo">
+                    <i class="fas fa-clock"></i>
+                    KRONOS STREET
+                </div>
+                <div class="user-actions">
+                    <a href="#" id="cart-icon" class="cart-icon-wrapper">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cart-count">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <nav>
+            <div class="container">
+                <ul>
+                    <li><a href="#categorias">Categorías</a></li>
+                    <li><a href="#masculinos">Relojes Masculinos</a></li>
+                    <li><a href="#femeninos">Relojes Femeninos</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Banner Principal -->
+    <div class="container">
+        <section class="main-banner">
+            <div class="banner-content">
+                <h1>KRONOS STREET</h1>
+                <p>Tu destino para relojes de lujo y estilo</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Categorías -->
+    <section class="categories" id="categorias">
+        <div class="container">
+            <h2 class="section-title">Categorías</h2>
+            <div class="category-grid">
+                <a href="#masculinos" class="category-card">
+                    <div class="category-img" style="background-image: url('images/ch.jpeg');"></div>
+                    <div class="category-info">
+                        <h3>Relojes Masculinos</h3>
+                        <p>Elegancia y sofisticación</p>
+                    </div>
+                </a>
+                <a href="#femeninos" class="category-card">
+                    <div class="category-img" style="background-image: url('images/cm.jpg');"></div>
+                    <div class="category-info">
+                        <h3>Relojes Femeninos</h3>
+                        <p>Estilo y delicadeza</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Relojes Masculinos -->
+    <section class="featured-products" id="masculinos">
+        <div class="container">
+            <h2 class="section-title">Relojes Masculinos</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('images/rh1.jpg');"></div>
+                    <div class="product-info">
+                        <div class="product-title">Rolex Submariner Date</div>
+                        <div class="product-price">$8.499.000</div>
+                        <div class="product-actions">
+                            <button>Ver Detalles</button>
+                            <button class="add-to-cart">Agregar al Carrito</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('images/rh2.jpeg');"></div>
+                    <div class="product-info">
+                        <div class="product-title">Omega Seamaster Professional</div>
+                        <div class="product-price">$6.799.000</div>
+                        <div class="product-actions">
+                            <button>Ver Detalles</button>
+                            <button class="add-to-cart">Agregar al Carrito</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('images/rh3.jpg');"></div>
+                    <div class="product-info">
+                        <div class="product-title">Tag Heuer Carrera</div>
+                        <div class="product-price">$5.299.000</div>
+                        <div class="product-actions">
+                            <button>Ver Detalles</button>
+                            <button class="add-to-cart">Agregar al Carrito</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('images/rh4.jpg');"></div>
+                    <div class="product-info">
+                        <div class="product-title">Seiko Presage</div>
+                        <div class="product-price">$1.199.000</div>
+                        <div class="product-actions">
+                            <button>Ver Detalles</button>
+                            <button class="add-to-cart">Agregar al Carrito</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="category-footer">
+                <button class="btn btn-outline" onclick="showMoreProducts('masculinos')">Ver Más Relojes Masculinos</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Relojes Femeninos -->
+    <section class="featured-products" id="femeninos">
+        <div class="container">
+            <h2 class="section-title">Relojes Femeninos</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('images/rm1.jpg');"></div>
+                    <div class="product-info">
+                        <div class="product-title">Cartier Tank Solo</div>
+                        <div class="product-price">$4.999.000</div>
+                        <div class="product-actions">
+                            <button>Ver Detalles</button>
+                            <button class="add-to-cart">Agregar al Carrito</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('images/rm2.jpg');"></div>
+                    <div class="product-info">
+                        <div class="product-title">Chanel J12</div>
+                        <div class="product-price">$7.299.000</div>
+                        <div class="product-actions">
+                            <button>Ver Detalles</button>
+                            <button class="add-to-cart">Agregar al Carrito</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('images/rm3.jpg');"></div>
+                    <div class="product-info">
+                        <div class="product-title">Tissot T-Lady</div>
+                        <div class="product-price">$899.000</div>
+                        <div class="product-actions">
+                            <button>Ver Detalles</button>
+                            <button class="add-to-cart">Agregar al Carrito</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('images/rm4.jpg');"></div>
+                    <div class="product-info">
+                        <div class="product-title">Michael Kors Runway</div>
+                        <div class="product-price">$1.299.000</div>
+                        <div class="product-actions">
+                            <button>Ver Detalles</button>
+                            <button class="add-to-cart">Agregar al Carrito</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="category-footer">
+                <button class="btn btn-outline" onclick="showMoreProducts('femeninos')">Ver Más Relojes Femeninos</button>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Marcas -->
+    <section class="brands" id="femeninos">
+        <div class="container">
+            <h2 class="section-title">Marcas Destacadas</h2>
+            <div class="brand-grid">
+                <div class="brand-item">ROLEX</div>
+                <div class="brand-item">OMEGA</div>
+                <div class="brand-item">TAG HEUER</div>
+                <div class="brand-item">CASIO</div>
+                <div class="brand-item">SEIKO</div>
+                <div class="brand-item">TISSOT</div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>SOBRE NOSOTROS</h3>
+                    <ul>
+                        <li><a href="#">Nuestra historia</a></li>
+                        <li><a href="#">Tiendas físicas</a></li>
+                        <li><a href="#">Trabaja con nosotros</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>SERVICIO AL CLIENTE</h3>
+                    <ul>
+                        <li><a href="#">Preguntas frecuentes</a></li>
+                        <li><a href="#">Envíos y entregas</a></li>
+                        <li><a href="#">Garantías</a></li>
+                        <li><a href="#">Devoluciones</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>CONTACTO</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Itagui, Antioquia</li>
+                        <li><i class="fas fa-phone"></i> 300 302 4889</li>
+                        <li><i class="fas fa-envelope"></i> jhon020999@gmail.com</li>
+                    </ul>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; Kronos Street - Todos los derechos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal del Carrito -->
+    <div id="cart-modal" class="cart-modal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h3>Carrito de Compras</h3>
+                <span class="close-cart">&times;</span>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <!-- Los productos se agregarán aquí dinámicamente -->
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <strong>Total: $<span id="cart-total">0</span></strong>
+                </div>
+                <div class="cart-actions">
+                    <button id="clear-cart-btn" class="btn btn-outline">Limpiar Carrito</button>
+                    <button id="checkout-btn" class="btn">Finalizar Compra</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Detalles del Producto -->
+    <div id="product-modal" class="product-modal">
+        <div class="product-modal-content">
+            <div class="product-modal-header">
+                <h3>Detalles del Producto</h3>
+                <span class="close-product-modal">&times;</span>
+            </div>
+            <div class="product-modal-body">
+                <div class="product-modal-image" id="modal-product-image"></div>
+                <div class="product-modal-info">
+                    <h4 id="modal-product-title"></h4>
+                    <div class="product-modal-price" id="modal-product-price"></div>
+                    <div class="product-modal-description" id="modal-product-description"></div>
+                    <div class="product-modal-features">
+                        <h5>Características:</h5>
+                        <ul id="modal-product-features"></ul>
+                    </div>
+                    <div class="product-modal-actions">
+                        <button class="btn-primary" id="modal-add-to-cart">Agregar al Carrito</button>
+                        <button class="btn-secondary" id="modal-close">Cerrar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Botones Flotantes -->
+    <div class="floating-buttons">
+        <button id="scroll-to-top" class="floating-btn scroll-top" title="Ir arriba">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+        <a href="https://wa.me/573003024889" target="_blank" class="floating-btn whatsapp-btn" title="Contactar por WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html
