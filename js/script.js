@@ -421,12 +421,18 @@ document.addEventListener('DOMContentLoaded', function() {
     // Banner automático con cambio de imágenes
     function initBannerSlider() {
         const banner = document.querySelector('.main-banner');
+        if (!banner) return; // No ejecutar si no hay banner
+        
+        // Detectar si estamos en una sub-página
+        const isSubPage = window.location.pathname.includes('sub-paginas');
+        const imagePath = isSubPage ? '../images/' : 'images/';
+        
         const images = [
-            'images/banner1.jpeg',
-            'images/banner2.jpeg',
-            'images/banner3.jpeg',
-            'images/banner4.jpeg',
-            'images/banner5.jpg'
+            imagePath + 'banner1.jpeg',
+            imagePath + 'banner2.jpeg',
+            imagePath + 'banner3.jpeg',
+            imagePath + 'banner4.jpeg',
+            imagePath + 'banner5.jpg'
         ];
         
         let currentImageIndex = 0;
@@ -533,13 +539,17 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Función para mejorar la carga de imágenes
     function preloadImages() {
+        // Detectar si estamos en una sub-página
+        const isSubPage = window.location.pathname.includes('sub-paginas');
+        const imagePath = isSubPage ? '../images/' : 'images/';
+        
         // Precargar imágenes del banner
         const bannerImages = [
-            'images/banner1.jpeg',
-            'images/banner2.jpeg',
-            'images/banner3.jpeg',
-            'images/banner4.jpeg',
-            'images/banner5.jpg'
+            imagePath + 'banner1.jpeg',
+            imagePath + 'banner2.jpeg',
+            imagePath + 'banner3.jpeg',
+            imagePath + 'banner4.jpeg',
+            imagePath + 'banner5.jpg'
         ];
         
         // Precargar imágenes de productos
