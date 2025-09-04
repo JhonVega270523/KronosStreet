@@ -138,28 +138,66 @@ document.addEventListener('DOMContentLoaded', function() {
         }, 3000);
     }
 
-    // Función para finalizar compra (enviar a WhatsApp)
-    function checkout() {
+    // Función para mostrar el formulario de checkout
+    function showCheckoutForm() {
         if (cart.length === 0) {
             alert('Tu carrito está vacío');
             return;
         }
-
-        let message = '🛍️ *Pedido desde Kronos Street*\n\n';
-        message += 'Productos seleccionados:\n\n';
         
+        // Ocultar footer del carrito y mostrar formulario
+        document.querySelector('.cart-footer').style.display = 'none';
+        document.getElementById('checkout-form').style.display = 'block';
+    }
+    
+    // Función para ocultar el formulario de checkout
+    function hideCheckoutForm() {
+        document.querySelector('.cart-footer').style.display = 'block';
+        document.getElementById('checkout-form').style.display = 'none';
+        document.getElementById('customer-form').reset();
+    }
+    
+    // Función para finalizar compra con datos del cliente
+    function checkoutWithCustomerData(customerData) {
+        if (cart.length === 0) {
+            alert('Tu carrito está vacío');
+            return;
+        }
+        
+        // Crear mensaje para WhatsApp con datos del cliente
+        let message = '🛍️ *NUEVO PEDIDO - KRONOS STREET*\n\n';
+        
+        // Datos del cliente
+        message += '👤 *DATOS DEL CLIENTE:*\n';
+        message += `• Nombre: ${customerData.name}\n`;
+        message += `• Dirección: ${customerData.address}\n`;
+        message += `• Barrio/Ciudad: ${customerData.neighborhood}\n`;
+        if (customerData.reference) {
+            message += `• Punto de Referencia: ${customerData.reference}\n`;
+        }
+        message += `• Teléfono: ${customerData.phone}\n\n`;
+        
+        // Productos con imágenes
+        message += '📋 *PRODUCTOS SOLICITADOS:*\n';
         cart.forEach((item, index) => {
             message += `${index + 1}. ${item.name}\n`;
-            message += `   Precio: $${item.price}\n`;
-            message += `   Cantidad: ${item.quantity}\n\n`;
+            message += `   Cantidad: ${item.quantity}\n`;
+            message += `   Precio unitario: $${item.price}\n`;
+            message += `   Subtotal: $${(parseFloat(item.price.replace(/[^\d]/g, '')) * item.quantity).toLocaleString('es-CO').replace(/,/g, '.') + '.000'}\n`;
+            if (item.image) {
+                message += `   Imagen: ${item.image}\n`;
+            }
+            message += '\n';
         });
         
-        const total = cart.reduce((sum, item) => sum + (parseFloat(item.price.replace(/[,$]/g, '')) * item.quantity), 0);
-        message += `💰 *Total: $${total.toLocaleString('es-CO')}*\n\n`;
-        message += 'Por favor, confirma tu pedido y proporciona tus datos de envío.';
+        message += `💰 *TOTAL DEL PEDIDO: $${cartTotal.textContent}*\n\n`;
+        message += '📞 *Contacto Tienda:* 300 302 4889\n';
+        message += '📍 *Dirección Tienda:* Itagui Antioquia\n';
+        message += '✉️ *Email:* jhon020999@gmail.com\n\n';
+        message += '¡Gracias por tu compra! 🎉';
         
         // Número de WhatsApp
-        const whatsappNumber = '573003024889'; // Número actualizado
+        const whatsappNumber = '573003024889';
         const encodedMessage = encodeURIComponent(message);
         const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
         
@@ -169,12 +207,35 @@ document.addEventListener('DOMContentLoaded', function() {
         cart = [];
         updateCartDisplay();
         closeCartModal();
+        hideCheckoutForm();
     }
 
     // Event listeners
     cartIcon.addEventListener('click', openCart);
     closeCart.addEventListener('click', closeCartModal);
-    checkoutBtn.addEventListener('click', checkout);
+    checkoutBtn.addEventListener('click', showCheckoutForm);
+    
+    // Manejar envío del formulario de datos del cliente
+    document.getElementById('customer-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const formData = new FormData(this);
+        const customerData = {
+            name: formData.get('name'),
+            address: formData.get('address'),
+            neighborhood: formData.get('neighborhood'),
+            reference: formData.get('reference'),
+            phone: formData.get('phone')
+        };
+        
+        // Validar que el teléfono solo contenga números
+        if (!/^[0-9]+$/.test(customerData.phone)) {
+            alert('El teléfono debe contener solo números');
+            return;
+        }
+        
+        checkoutWithCustomerData(customerData);
+    });
     document.getElementById('clear-cart-btn').addEventListener('click', clearCart);
 
     // Cerrar modal al hacer clic fuera de él
@@ -580,4 +641,6 @@ document.addEventListener('DOMContentLoaded', function() {
     window.updateQuantity = updateQuantity;
     window.clearCart = clearCart;
     window.showMoreProducts = showMoreProducts;
+    window.showCheckoutForm = showCheckoutForm;
+    window.hideCheckoutForm = hideCheckoutForm;
 });
