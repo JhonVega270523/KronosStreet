@@ -1,5 +1,10 @@
 // Script para la interactividad del carrito y navegación
 document.addEventListener('DOMContentLoaded', function() {
+    // Forzar scroll al top absoluto inmediatamente
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    
     // Variables del carrito
     let cart = [];
     const cartModal = document.getElementById('cart-modal');
@@ -204,24 +209,91 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
+    // Función para hacer scroll a una sección
+    function scrollToSection(targetId) {
+        const targetElement = document.getElementById(targetId);
+        if (targetElement) {
+            // Calcular la posición del header para ajustar el scroll
+            const headerHeight = document.querySelector('header').offsetHeight;
+            const elementPosition = targetElement.offsetTop - headerHeight - 20;
+            
+            window.scrollTo({
+                top: elementPosition,
+                behavior: 'smooth'
+            });
+        }
+    }
+
     // Navegación suave para los enlaces del nav
     document.querySelectorAll('nav a[href^="#"]').forEach(link => {
         link.addEventListener('click', function(e) {
             e.preventDefault();
             const targetId = this.getAttribute('href').substring(1);
-            const targetElement = document.getElementById(targetId);
-            
-            if (targetElement) {
-                // Calcular la posición del header para ajustar el scroll
-                const headerHeight = document.querySelector('header').offsetHeight;
-                const elementPosition = targetElement.offsetTop - headerHeight - 20;
-                
-                window.scrollTo({
-                    top: elementPosition,
-                    behavior: 'smooth'
-                });
-            }
+            scrollToSection(targetId);
         });
+    });
+
+    // Manejar hash en la URL cuando se carga la página
+    function handleHashOnLoad() {
+        // Siempre ir al top al cargar, excepto si se detecta navegación desde sub-página
+        const isFromSubPage = document.referrer && document.referrer.includes('sub-paginas');
+        
+        if (window.location.hash && isFromSubPage) {
+            const targetId = window.location.hash.substring(1);
+            // Solo hacer scroll a sección si viene de sub-página
+            setTimeout(() => {
+                scrollToSection(targetId);
+            }, 100);
+        } else {
+            // En todos los demás casos, ir al top absoluto
+            window.scrollTo(0, 0);
+            document.documentElement.scrollTop = 0;
+            document.body.scrollTop = 0;
+        }
+    }
+
+    // Ejecutar cuando se carga la página
+    handleHashOnLoad();
+
+    // También asegurar que al recargar siempre vaya al top (excepto con hash)
+    window.addEventListener('beforeunload', function() {
+        // Limpiar el hash si existe para evitar scroll automático
+        if (window.location.hash && !window.location.hash.includes('#')) {
+            window.location.hash = '';
+        }
+    });
+
+    // Forzar scroll al top al cargar la página
+    window.addEventListener('load', function() {
+        // Siempre ir al top al cargar, excepto si viene de sub-página
+        const isFromSubPage = document.referrer && document.referrer.includes('sub-paginas');
+        
+        if (!isFromSubPage) {
+            window.scrollTo(0, 0);
+            document.documentElement.scrollTop = 0;
+            document.body.scrollTop = 0;
+        }
+    });
+
+    // Manejar recargas de página (más efectivo que load)
+    window.addEventListener('pageshow', function(event) {
+        // Si es una recarga (no navegación desde cache)
+        if (event.persisted) {
+            // Limpiar cualquier hash y ir al top
+            window.location.hash = '';
+            window.scrollTo(0, 0);
+            document.documentElement.scrollTop = 0;
+            document.body.scrollTop = 0;
+        } else {
+            // Para navegación normal, verificar si viene de sub-página
+            const isFromSubPage = document.referrer && document.referrer.includes('sub-paginas');
+            
+            if (!isFromSubPage) {
+                window.scrollTo(0, 0);
+                document.documentElement.scrollTop = 0;
+                document.body.scrollTop = 0;
+            }
+        }
     });
 
     // Función para abrir el modal de detalles del producto
@@ -441,18 +513,7 @@ document.addEventListener('DOMContentLoaded', function() {
         card.addEventListener('click', function(e) {
             e.preventDefault();
             const targetId = this.getAttribute('href').substring(1);
-            const targetElement = document.getElementById(targetId);
-            
-            if (targetElement) {
-                // Calcular la posición del header para ajustar el scroll
-                const headerHeight = document.querySelector('header').offsetHeight;
-                const elementPosition = targetElement.offsetTop - headerHeight - 20;
-                
-                window.scrollTo({
-                    top: elementPosition,
-                    behavior: 'smooth'
-                });
-            }
+            scrollToSection(targetId);
         });
     });
     
